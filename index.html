@@ -32,7 +32,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #viaje{background:#0d2238;overflow:hidden}
 
 #map{position:absolute;inset:0;width:100%;height:100%}
-#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;will-change:transform}#world img{position:absolute;display:block;max-width:none;user-select:none}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}#viaje.fly #world,#viaje.fly #wsvg{will-change:transform}#world .aurimg{animation:aurI 7s ease-in-out infinite alternate;opacity:.5}#world .a2{animation-duration:9s;animation-delay:-3s}#world .a3{animation-duration:11s;animation-delay:-6s}@keyframes aurI{from{opacity:.25;transform:translateX(-30px)}to{opacity:.8;transform:translateX(30px)}}
+#viaje.fly .cl,#viaje.fly .aur,#viaje.fly .tw,#viaje.fly .aurimg{animation-play-state:paused}#world img{position:absolute;display:block;max-width:none;user-select:none}
 #paper{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,14,30,.75),rgba(5,14,30,0) 22%),radial-gradient(150% 110% at 50% 50%,rgba(0,0,0,0) 60%,rgba(210,232,245,.16) 100%)}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 55%,rgba(0,0,0,0) 50%,rgba(3,10,22,.55) 100%)}
 .aur{animation:aur 7s ease-in-out infinite alternate}.aur2{animation-duration:9s;animation-delay:-3s}.aur3{animation-duration:11s;animation-delay:-6s}
@@ -104,7 +105,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:760px){#hint{white-space:normal;text-align:center;width:max-content;max-width:90vw;bottom:84px}#next{left:50%;right:auto;transform:translateX(-50%);bottom:20px}}
 </style>
 <section class="view on" id="viaje">
-  <div id="world"><img src="t_world.webp" alt="" style="left:-400px;top:-300px;width:4000px;height:2200px"><img src="t_polo.webp" alt="" style="left:1000px;top:-80px;width:1050px;height:600px"><img src="t_cr.webp" alt="" style="left:-300px;top:1150px;width:950px;height:550px"><img src="t_eu.webp" alt="" style="left:1450px;top:600px;width:900px;height:750px"></div>
+  <div id="world"><img src="t_world.webp" alt="" style="left:-400px;top:-300px;width:4000px;height:2200px"><img src="t_polo.webp" alt="" style="left:1000px;top:-80px;width:1050px;height:600px"><img src="t_cr.webp" alt="" style="left:-300px;top:1150px;width:950px;height:550px"><img src="t_eu.webp" alt="" style="left:1450px;top:600px;width:900px;height:750px"><img class="aurimg" src="aur1.png" alt="" style="left:580px;top:-20px;width:1440px;height:460px"><img class="aurimg a2" src="aur2.png" alt="" style="left:580px;top:-20px;width:1440px;height:460px"><img class="aurimg a3" src="aur3.png" alt="" style="left:580px;top:-20px;width:1440px;height:460px"><svg id="wsvg" viewBox="-400 -300 4000 2200" style="position:absolute;left:-400px;top:-300px;width:4000px;height:2200px;overflow:visible"><g id="base"></g><g id="deco"></g><g id="icons"></g></svg></div>
   <svg id="map" aria-label="Mapa del viaje">
     <defs>
       <pattern id="stars" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="12" cy="20" r="1.2" fill="#cfe3f5" opacity=".5"/><circle cx="60" cy="48" r=".8" fill="#fff" opacity=".45"/><circle cx="34" cy="76" r="1" fill="#cfe3f5" opacity=".35"/><circle cx="80" cy="10" r=".7" fill="#fff" opacity=".4"/></pattern>
@@ -114,10 +115,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
       <linearGradient id="au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c07cff" stop-opacity="0"/><stop offset=".5" stop-color="#8f7cff" stop-opacity=".4"/><stop offset="1" stop-color="#5ef2a0" stop-opacity="0"/></linearGradient>
       <radialGradient id="seaG" cx=".55" cy=".45" r=".8"><stop offset="0" stop-color="#16365a"/><stop offset="1" stop-color="#0a1a2e"/></radialGradient>
     </defs>
-    <g id="base"></g>
-    <g id="deco"></g>
     <g id="trails" fill="none" stroke="#f3c652" stroke-linecap="round"></g>
-    <g id="icons"></g>
     <g id="puffs"></g>
     <g id="train"></g>
   </svg>
@@ -300,7 +298,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isMando=location.hash==='#mando';
 const SVGNS='http://www.w3.org/2000/svg';
-let S={p:-1,m:-1,a:{},g:[],r:[]},MAP=null;
+let S={p:-1,m:-1,a:{},g:[],r:[],at:-1},MAP=null;
 
 /* ---------- ilustraciones (unidades locales, base en 0,0) ---------- */
 const O='stroke="#5a3b22" stroke-width="2.5" stroke-linejoin="round"';
@@ -410,7 +408,6 @@ function buildMap(){
   d+=lab(L.med[0]+40,L.med[1]+14,'Mar Mediterráneo',13);
   d+=lab(L.america[0]+120,L.america[1],'América',56,'letter-spacing="10" fill="#6f8ea6" opacity=".8"');
   d+=lab(L.europa[0]+70,L.europa[1]-70,'Europa',36,'letter-spacing="8" fill="#6f8ea6" opacity=".6"');
-  d=aurora()+d;
   d+=compass(1080,1400,120);
   d+=reindeer(P.polo[0]-190,P.polo[1]+70,.9)+reindeer(P.polo[0]-120,P.polo[1]+70,.9)+snowman(1290,520,.9)+snowman(720,700,.8)+snowman(1820,560,.5)+gifts(P.polo[0]+150,P.polo[1]+20,.8);
   [[1150,250,16],[1600,220,14],[1260,420,12],[1520,380,18],[980,330,14],[1720,300,12],[600,1000,14],[1500,1300,16],[300,1200,12]].forEach(a=>d+=snowflake(...a));
@@ -449,7 +446,7 @@ function applyCam(){const a=asp();let w,h;if(a>=1){h=cam.s;w=cam.s*a}else{w=cam.
 function ctrlOf(A,B){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);let nx=dy/d,ny=-dx/d;if(ny>0){nx=-nx;ny=-ny}return[mx+nx*d*.28,my+ny*d*.28]}
 const bez=(A,C,B,t)=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
 let trainAt={x:0,y:0,ang:0,flip:false};
-const TOFF={cita:[-75,-45],ifema:[75,-45],polo:[170,25],praga:[80,-30],javea:[-70,-40],biarritz:[78,-24],florencia:[-62,30],costarica:[-80,-70],cerdena:[-66,-40],casa:[-75,30]};
+const TOFF={cita:[80,-40],ifema:[30,-80],polo:[170,25],praga:[80,-30],javea:[-70,-40],biarritz:[78,-24],florencia:[-62,30],costarica:[-80,-70],cerdena:[-66,-40],casa:[-75,30]};
 function tpos(i){const k=SEQ[i+1],p=MAP.p[k],o=TOFF[k],f=STOP_S[k]/300;return[p[0]+o[0]*f,p[1]+o[1]*f]}
 function placeTrain(x,y,ang,flip,t){const k=Math.min(cam.s,700)/1080*1.1;const bob=Math.sin(t/300)*4*k;$('#tr').setAttribute('transform',`translate(${x.toFixed(1)} ${(y+bob).toFixed(1)}) rotate(${(ang*180/Math.PI).toFixed(1)}) scale(${flip?-k:k} ${k})`);trainAt={x,y,ang,flip}}
 function legPath(i){const A=ptOf(i-1),B=ptOf(i),C=ctrlOf(A,B);return `M${A[0]} ${A[1]}Q${C[0].toFixed(1)} ${C[1].toFixed(1)} ${B[0]} ${B[1]}`}
@@ -460,7 +457,7 @@ function fly(fromI,toI,drawLeg,done){
   const A=fromI===null?[cam.x,cam.y]:ptOf(fromI),B=ptOf(toI),C=ctrlOf(A,B),d=Math.hypot(B[0]-A[0],B[1]-A[1]);
   const c0={...cam},c1=toI===OVER?overviewCam():stopCam(toI),peak=Math.max(c0.s,c1.s,d*0.9);
   const dur=Math.min(7500,2800+d*2.4);
-  const TA=[trainAt.x,trainAt.y],TB=tpos(toI),TC=ctrlOf(TA,TB);anim={A,B,C,TA,TB,TC,c0,c1,peak,t0:performance.now(),dur,drawLeg,done};moving=true;SND.depart();
+  const TA=[trainAt.x,trainAt.y],TB=tpos(toI),TC=ctrlOf(TA,TB);anim={A,B,C,TA,TB,TC,c0,c1,peak,t0:performance.now(),dur,drawLeg,done};moving=true;$('#viaje').classList.add('fly');try{$('#wsvg').pauseAnimations()}catch(e){}SND.depart();
 }
 function frame(now){
   requestAnimationFrame(frame);
@@ -474,7 +471,7 @@ function frame(now){
     const T=bez(a.TA,a.TC,a.TB,e);applyCam();placeTrain(T[0],T[1],ang*.5,flip,now);
     if(a.drawLeg){let dd=`M${a.A[0]} ${a.A[1]}`;for(let s=1;s<=40;s++){const q=bez(a.A,a.C,a.B,e*s/40);dd+=` L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}$('#live').setAttribute('d',dd);$('#liveg').setAttribute('d',dd)}
     if(now-lastPuff>110){lastPuff=now;const k=Math.min(cam.s,700)/1080*1.1;const cx2=T[0]+(flip?-25:25)*k,cy2=T[1]-70*k;puffs.push({x:cx2,y:cy2,r:8*k,b:now});for(let j=0;j<2;j++)puffs.push({x:T[0]+(flip?200:-200)*k+(Math.random()-.5)*40*k,y:T[1]-20*k+(Math.random()-.5)*40*k,r:(3+Math.random()*4)*k,b:now,sp:1})}
-    if(t>=1){anim=null;moving=false;a.done&&a.done()}
+    if(t>=1){anim=null;moving=false;$('#viaje').classList.remove('fly');try{$('#wsvg').unpauseAnimations()}catch(e){}a.done&&a.done()}
   }else if(S.p<=N-1||S.p===-1){placeTrain(trainAt.x,trainAt.y,0,false,now)}
   /* humo */
   let h='';for(let i=puffs.length-1;i>=0;i--){const q=puffs[i],age=(now-q.b)/1600;if(age>=1){puffs.splice(i,1);continue}if(q.sp){const r=q.r*(1-age*.6),x=q.x,y=q.y+age*q.r*3;h+=`<path d="M${x} ${(y-r*2).toFixed(1)}L${(x+r*.5).toFixed(1)} ${(y-r*.5).toFixed(1)}L${(x+r*2).toFixed(1)} ${y}L${(x+r*.5).toFixed(1)} ${(y+r*.5).toFixed(1)}L${x} ${(y+r*2).toFixed(1)}L${(x-r*.5).toFixed(1)} ${(y+r*.5).toFixed(1)}L${(x-r*2).toFixed(1)} ${y}L${(x-r*.5).toFixed(1)} ${(y-r*.5).toFixed(1)}Z" fill="#ffe08a" opacity="${(1-age).toFixed(2)}"/>`;continue}
@@ -515,13 +512,14 @@ function showStats(){const ok=Object.entries(S.a).filter(([i,v])=>M[i]&&M[i].qui
   $('#stats').innerHTML=`<div class="lab">El viaje en números</div><div class="grid">${items.map(([n,l,s])=>`<div><b data-n="${n}">0</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>`;
   $('#stats').classList.add('on');const t0=performance.now();const els=[...$('#stats').querySelectorAll('b[data-n]')];
   (function cnt(now){const k=Math.min(1,(now-t0)/2200),e=1-Math.pow(1-k,3);els.forEach(b=>b.textContent=fmt(+b.dataset.n*e));if(k<1)requestAnimationFrame(cnt)})(t0)}
+function markArrived(p){if(isMando||S.p!==p||S.at===p)return;S.at=p;stamp_=Date.now();publish()}
 function arrive(){
   const p=S.p;
   if(p>=0&&p<N){addIcon(SEQ[p+1],true);const m=M[p];m.star?SND.star():SND.arrive();
     setBoard(m.star?'Navidad 2026':m.when,m.star?'Destino final: nuestra casa, Valdebebas.':`Parada ${p+1} de ${N-1}: ${m.place}.${KM[p]?' · '+fmt(KM[p])+' km juntos':''}`);
-    setTimeout(()=>{if(S.p!==p||moving)return;if(pending(p))showQuiz(p);else if(M[p].quiz&&qShown!==p&&qRevealed!==p){showQuiz(p);qRevealed=-1;revealQuiz(p)}else showCard(p)},m.star?1400:900)}
-  else if(p===OVER){setBoard('3 años y medio, 6 viajes y una casa','Y todas las vías acaban en el mismo sitio.');setTimeout(()=>{if(S.p===OVER&&!moving)showStats()},900)}
-  else if(p===NEXT){setBoard('Verano 2027','Próxima parada: China.');SND.star();setTimeout(()=>{if(S.p===NEXT&&!moving)$('#china').classList.add('on')},900)}
+    setTimeout(()=>{if(S.p!==p||moving)return;markArrived(p);if(pending(p))showQuiz(p);else if(M[p].quiz&&qShown!==p&&qRevealed!==p){showQuiz(p);qRevealed=-1;revealQuiz(p)}else showCard(p)},m.star?1400:900)}
+  else if(p===OVER){setBoard('3 años y medio, 6 viajes y una casa','Y todas las vías acaban en el mismo sitio.');setTimeout(()=>{if(S.p===OVER&&!moving){markArrived(OVER);showStats()}},900)}
+  else if(p===NEXT){setBoard('Verano 2027','Próxima parada: China.');SND.star();setTimeout(()=>{if(S.p===NEXT&&!moving){markArrived(NEXT);$('#china').classList.add('on')}},900)}
   ui();
 }
 function travel(){
@@ -604,7 +602,9 @@ let local=false;
 function renderMando(){
   $('#mando').classList.toggle('on',!local);
   const l=label(),b=$('#mGo');b.textContent=l||(pending(S.p)?'Responde el reto':'Buen viaje, Paula');b.disabled=!l;
-  const mq=$('#mQuiz'),q=S.p>=0&&S.p<N&&M[S.p].quiz;
+  const arrived=local||!peerOK||S.p<0||S.p>=FIN||S.at===S.p;
+  if(!arrived){b.textContent='El tren está en camino…';b.disabled=true;$('#mQuiz').hidden=true;$('#mQuiz').innerHTML=''}
+  const mq=$('#mQuiz'),q=arrived&&S.p>=0&&S.p<N&&M[S.p].quiz;
   if(S.p===HUNT){const hs=huntState(),st=HS[hs.stage];mq.hidden=false;mq.innerHTML=hs.win?`<div class="l">Búsqueda del tesoro</div><p>¡Te quemas! Mira debajo del árbol.</p>`:`<div class="l">Pistas</div><div class="pis">${PISTAS.map((t,k)=>`<button type="button" class="pn${hs.r.includes(k)?' on':''}" data-r="${k}" ${hs.r.includes(k)?'disabled':''}>${k+1}</button>`).join('')}</div>${hs.r.length?`<ol class="pt">${hs.r.slice().sort().map(k=>`<li><b>${k+1}.</b> ${esc(PISTAS[k])}</li>`).join('')}</ol>`:''}<div class="l" style="margin-top:12px">Frío o caliente</div><p>${esc(st.q)}</p>${st.o.map(([id,l],k)=>`<button type="button" data-g="${id}" ${hs.g.includes(id)?'disabled class="ko"':''}><b>${k+1}</b>${esc(l)}</button>`).join('')}${hs.say?`<div class="r">${esc(hs.say)}</div>`:''}`;b.textContent=hs.win?'Feliz Navidad, Paula':'Busca el regalo';b.disabled=true;return}
   if(q){const ch=S.a[S.p];mq.hidden=false;mq.innerHTML=`<div class="l">Reto de la parada</div><p>${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}" ${ch!=null?'disabled':''} class="${ch!=null&&j===q.a?'ok':ch===j?'ko':''}"><b>${'ABCD'[j]}</b>${esc(o)}</button>`).join('')}${ch!=null?`<div class="r">${ch===q.a?'¡Correcto! Mira la tele.':'¡Casi! Mira la tele.'}</div>`:''}`}else{mq.hidden=true;mq.innerHTML=''}
   $('#tkD').textContent=S.m>=N-1?'Nuestra casa':'Sorpresa';
@@ -616,10 +616,10 @@ function goLocal(why){local=true;$('#mando').classList.remove('on');const n=docu
 /* ---------- sincronización tele ↔ móvil (PeerJS) ---------- */
 const TVID='expreso-navidad-paula-2026-k7q3';
 let peer=null,conns=[],stamp_=0,seen=0,peerOK=false;
-function publish(s){s=s||S;const o={role:isMando?'mando':'tv',s:{p:s.p,m:s.m,a:s.a,g:s.g,r:s.r},t:stamp_};conns.forEach(c=>{try{if(c.open)c.send(o)}catch(e){}})}
+function publish(s){s=s||S;const o={role:isMando?'mando':'tv',s:{p:s.p,m:s.m,a:s.a,g:s.g,r:s.r,at:s.at},t:stamp_};conns.forEach(c=>{try{if(c.open)c.send(o)}catch(e){}})}
 function onMsg(st){
   if(!st||st.role!==(isMando?'tv':'mando'))return;
-  if(st.t>seen&&st.s&&typeof st.s.p==='number'){seen=st.t;if(st.t>stamp_){stamp_=st.t;S={...S,p:st.s.p,m:st.s.m,a:{...(st.s.a||{})},g:[...(st.s.g||[])],r:[...(st.s.r||[])]};render()}}
+  if(st.t>seen&&st.s&&typeof st.s.p==='number'){seen=st.t;if(st.t>stamp_){stamp_=st.t;S={...S,p:st.s.p,m:st.s.m,a:{...(st.s.a||{})},g:[...(st.s.g||[])],r:[...(st.s.r||[])],at:st.s.at??-1};render()}}
 }
 function setOK(other){if(other===peerOK)return;peerOK=other;if(shown==='hunt')renderHunt();if(isMando){$('#st').classList.toggle('ok',other);$('#stT').textContent=other?'Conectado a la tele':'Buscando la tele…';if(other&&local){local=false}}ui()}
 function toast(t){const n=document.createElement('div');n.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;background:rgba(8,22,40,.92);color:#f6e7c4;border:1px solid #e8b84a;padding:.7em 1.2em;border-radius:14px;font-size:15px;max-width:92vw;text-align:center';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),7000)}
@@ -686,10 +686,10 @@ render();
 
 /* ---------- nieve ---------- */
 const cv=$('#snow'),cx=cv.getContext('2d');let F=[];
-function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;F=Array.from({length:Math.round(innerWidth/10)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2.2+.8)*devicePixelRatio,s:Math.random()*.6+.3,w:Math.random()*6}))}
+function rs(){cv.width=innerWidth;cv.height=innerHeight;F=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.8,s:Math.random()*.6+.3,w:Math.random()*6}))}
 rs();addEventListener('resize',rs);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function loop(t){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.85)';cx.strokeStyle='rgba(120,100,70,.25)';
-  for(const f of F){f.y+=f.s*devicePixelRatio;f.x+=Math.sin(t/1600+f.w)*.3;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();cx.stroke()}
+  for(const f of F){f.y+=f.s;f.x+=Math.sin(t/1600+f.w)*.3;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();cx.stroke()}
   requestAnimationFrame(loop)})(0);
 }
 </script>

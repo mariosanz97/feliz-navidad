@@ -285,7 +285,7 @@ const N=M.length,OVER=N,NEXT=N+1,FIN=N+2,HUNT=N+3;
 const QN=M.filter(m=>m.quiz).length;
 const HS=[{q:'¿En qué habitación está?',ok:'salon',o:[['cocina','La cocina',.15,'Frío, frío… ahí solo hay turrones.'],['dormitorio','El dormitorio',.3,'Frío. Buen intento, pero no.'],['bano','El baño',.05,'¡Congelado! Ahí no lo escondería ni yo.'],['salon','El salón',.65,'¡Caliente, caliente! Pero ¿dónde del salón?']]},
  {q:'¿Y en qué parte del salón?',ok:'arbol',o:[['sofa','En el sofá',.6,'Templado… pero no.'],['tele','En el mueble de la tele',.82,'¡Caliente! Muy, muy cerca…'],['estanteria','En la estantería',.5,'Templado tirando a frío.'],['arbol','Debajo del árbol',1,'¡Te quemas!']]}];
-const PISTAS=['Está escondido en casa, en el sitio donde más tiempo pasamos juntos estas Navidades.','Tiene luces, pero no es una lámpara. Tiene bolas, pero nadie juega con ellas.','Llegó a casa en diciembre y se irá en enero.','Si te agachas un poco, casi lo ves.'];
+const PISTAS=['Está escondido en casa, en el sitio donde más tiempo pasamos juntos estas Navidades.','Llegó a casa en diciembre y se irá en enero.','Si te agachas un poco, casi lo ves.','Tiene luces, pero no es una lámpara. Tiene bolas, pero nadie juega con ellas.'];
 function huntState(){const g=S.g||[];const s1=g.includes('salon'),win=g.includes('arbol');const stage=s1?1:0;const wrong=g.filter(x=>x!=='salon'&&x!=='arbol').length;const last=g[g.length-1];let heat=.25,say='',cls='';
   if(last){const all=[...HS[0].o,...HS[1].o];const o=all.find(x=>x[0]===last);heat=o[2];say=o[3];cls=heat>=.8?'hot':heat>=.5?'warm':'cold'}
   return{g,stage,win,wrong,heat,say,cls,r:S.r||[]}}
@@ -599,12 +599,15 @@ else{fs.onclick=()=>{autoSnd=true;SND.start();document.documentElement.requestFu
 
 /* ---------- mando ---------- */
 let local=false;
+const qReady={};let qT=0;
 function renderMando(){
   $('#mando').classList.toggle('on',!local);
   const l=label(),b=$('#mGo');b.textContent=l||(pending(S.p)?'Responde el reto':'Buen viaje, Paula');b.disabled=!l;
   const arrived=local||!peerOK||S.p<0||S.p>=FIN||S.at===S.p;
   if(!arrived){b.textContent='El tren está en camino…';b.disabled=true;$('#mQuiz').hidden=true;$('#mQuiz').innerHTML=''}
-  const mq=$('#mQuiz'),q=arrived&&S.p>=0&&S.p<N&&M[S.p].quiz;
+  let q=arrived&&S.p>=0&&S.p<N&&M[S.p].quiz;
+  if(q&&!local&&S.a[S.p]==null){qReady[S.p]=qReady[S.p]||Date.now()+3000;const w=qReady[S.p]-Date.now();if(w>0){q=null;b.textContent='Mira la tele…';b.disabled=true;$('#mQuiz').hidden=true;$('#mQuiz').innerHTML='';clearTimeout(qT);qT=setTimeout(renderMando,w+50)}}
+  const mq=$('#mQuiz');
   if(S.p===HUNT){const hs=huntState(),st=HS[hs.stage];mq.hidden=false;mq.innerHTML=hs.win?`<div class="l">Búsqueda del tesoro</div><p>¡Te quemas! Mira debajo del árbol.</p>`:`<div class="l">Pistas</div><div class="pis">${PISTAS.map((t,k)=>`<button type="button" class="pn${hs.r.includes(k)?' on':''}" data-r="${k}" ${hs.r.includes(k)?'disabled':''}>${k+1}</button>`).join('')}</div>${hs.r.length?`<ol class="pt">${hs.r.slice().sort().map(k=>`<li><b>${k+1}.</b> ${esc(PISTAS[k])}</li>`).join('')}</ol>`:''}<div class="l" style="margin-top:12px">Frío o caliente</div><p>${esc(st.q)}</p>${st.o.map(([id,l],k)=>`<button type="button" data-g="${id}" ${hs.g.includes(id)?'disabled class="ko"':''}><b>${k+1}</b>${esc(l)}</button>`).join('')}${hs.say?`<div class="r">${esc(hs.say)}</div>`:''}`;b.textContent=hs.win?'Feliz Navidad, Paula':'Busca el regalo';b.disabled=true;return}
   if(q){const ch=S.a[S.p];mq.hidden=false;mq.innerHTML=`<div class="l">Reto de la parada</div><p>${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}" ${ch!=null?'disabled':''} class="${ch!=null&&j===q.a?'ok':ch===j?'ko':''}"><b>${'ABCD'[j]}</b>${esc(o)}</button>`).join('')}${ch!=null?`<div class="r">${ch===q.a?'¡Correcto! Mira la tele.':'¡Casi! Mira la tele.'}</div>`:''}`}else{mq.hidden=true;mq.innerHTML=''}
   $('#tkD').textContent=S.m>=N-1?'Nuestra casa':'Sorpresa';

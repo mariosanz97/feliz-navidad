@@ -42,6 +42,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #trails path{stroke-width:var(--w);stroke-dasharray:var(--da)}#trails .tg{stroke:#ffd877;stroke-width:calc(var(--w)*3.4);opacity:.25;stroke-dasharray:none}
 .holly{position:absolute;width:clamp(90px,11vw,200px);pointer-events:none;z-index:2}
 .icon{transform-box:fill-box;transform-origin:50% 100%}
+.lbl.new{animation:fade 1s ease both .4s}
 .icon.new{animation:pop .9s cubic-bezier(.2,.9,.3,1.3) both}
 #board{position:absolute;top:clamp(12px,3vh,40px);left:clamp(12px,2.6vw,48px);z-index:3;max-width:min(600px,84vw);background:rgba(8,22,40,.72);border:2px solid rgba(232,184,74,.7);color:#f6efe2;border-radius:6px;padding:clamp(12px,1.6vw,26px) clamp(16px,2vw,34px);box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 0 0 6px rgba(232,184,74,.08)}
 #board .lab{font-weight:600;font-size:clamp(12px,1vw,18px);color:#e8b84a}
@@ -118,6 +119,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
     <g id="trails" fill="none" stroke="#f3c652" stroke-linecap="round"></g>
     <g id="puffs"></g>
     <g id="train"></g>
+    <g id="labels"></g>
   </svg>
   <div id="paper"></div><div id="vig"></div>
   <svg class="holly" style="right:-10px;top:-10px;transform:scaleX(-1)" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 40c30-10 50 5 60 30-25 0-45-10-60-30zM40 10c10 30-5 50-30 60 0-25 10-45 30-60z" fill="#2f6b3e" stroke="#1d4a2a" stroke-width="3"/><path d="M60 60c40-5 70 20 80 55-35-5-65-25-80-55z" fill="#3c7f4b" stroke="#1d4a2a" stroke-width="3"/><circle cx="58" cy="58" r="12" fill="#c8323a"/><circle cx="76" cy="50" r="10" fill="#c8323a"/><circle cx="68" cy="74" r="10" fill="#a5232c"/></svg>
@@ -148,6 +150,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #pc .ph img{display:block;height:64vh;width:auto;max-width:40vw;object-fit:cover}
 #pc .ph figcaption{font-family:Caveat,cursive;font-weight:600;font-size:clamp(20px,1.9vw,36px);line-height:1.05;color:#2a1d12;text-align:center;padding:.35em .2em .1em}
 #pc .ph.two img{height:52vh;max-width:24vw}
+#pc .ph.three{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:start;gap:0}#pc .ph.three figure:first-child{grid-column:1/3;position:relative;z-index:2;justify-self:start}#pc .ph.three figure.l img{width:28vw;height:auto;max-width:none}#pc .ph.three figure:not(.l) img{height:30vh;width:auto;max-width:14vw}#pc .ph.three figure:nth-child(2){margin-top:-6vh;margin-left:3vw;transform:rotate(3deg);position:relative;z-index:3}#pc .ph.three figure:nth-child(3){margin-top:-3vh;margin-left:-1vw;transform:rotate(-4deg);position:relative;z-index:1}
 #pc .ph.two figure:first-child{position:relative;z-index:2}#pc .ph.two figure.l img{height:auto;width:25vw;max-width:none}#pc .ph.two figure:not(.l) img{max-width:20vw}#pc .tx .k{padding-right:clamp(70px,8vw,150px)}#pc .ph.two figure.l{align-self:flex-start;margin-top:4vh}#pc .ph figure.art{background:#0d2238;padding:0;overflow:hidden;border:10px solid #fff}#pc .ph figure.art svg{display:block;height:62vh;width:auto}#pc .ph.two figure+figure{margin-left:-3vw;margin-top:12vh;transform:rotate(3deg);position:relative;z-index:1}
 #pc .ph.land{height:auto}#pc .ph.land figure{width:46vw}#pc .ph.land img{width:100%;height:auto;max-width:none;max-height:62vh}
 #pc .tx{flex:1 1 0;border-left:2px dashed #d9ccb5;padding-left:3vw;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
@@ -163,7 +166,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #pc .sparks{position:absolute;inset:-30px;pointer-events:none}
 #pc .sparks i{position:absolute;width:10px;height:10px;background:#e8b84a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 1.6s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.2;transform:scale(.5)}}
-@media(max-width:760px){#card{padding:12px;align-items:flex-start;overflow-y:auto}#pc{flex-direction:column;transform:none;gap:16px;max-height:none}#pc .ph,#pc .ph.land{height:auto;width:100%;justify-content:center}#pc .ph figure,#pc .ph.land figure{width:100%}#pc .ph img,#pc .ph.two img{height:auto;width:100%;max-width:none;max-height:52vh}#pc .ph.two figure{width:55%}#pc .ph.two figure+figure{margin-top:8vh}#pc .tx{border-left:0;border-top:2px dashed #d9ccb5;padding:16px 0 0}#pc .stamp{width:64px}}
+@media(max-width:760px){#pc .ph.three{display:flex;flex-direction:column;gap:12px}#pc .ph.three figure{margin:0!important;transform:none!important}#pc .ph.three figure img{height:auto!important;width:100%!important;max-width:none!important;max-height:40vh}#card{padding:12px;align-items:flex-start;overflow-y:auto}#pc{flex-direction:column;transform:none;gap:16px;max-height:none}#pc .ph,#pc .ph.land{height:auto;width:100%;justify-content:center}#pc .ph figure,#pc .ph.land figure{width:100%}#pc .ph img,#pc .ph.two img{height:auto;width:100%;max-width:none;max-height:52vh}#pc .ph.two figure{width:55%}#pc .ph.two figure+figure{margin-top:8vh}#pc .tx{border-left:0;border-top:2px dashed #d9ccb5;padding:16px 0 0}#pc .stamp{width:64px}}
 </style>
 <div id="card"></div>
 
@@ -217,7 +220,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
   </svg>
   <div class="msg">
     <h2>Feliz Navidad, Paula</h2>
-    <p>Tres años y medio, seis viajes y una casa que este año, por fin, tiene árbol. Que estas sean las primeras Navidades de muchas juntos. Te quiero.</p>
+    <p>Tres años y medio, siete viajes y una casa que este año, por fin, tiene árbol. Que estas sean las primeras Navidades de muchas juntos. Te quiero.</p>
   </div>
   <button class="fbtn" type="button" data-next>¿Hay más?</button>
 </section>
@@ -276,7 +279,8 @@ const M=[
  {k:'ifema',place:'Famosos por un día',when:'Mayo 2024',date:'Mayo de 2024 · Salón del Automóvil, IFEMA',title:'«¿Qué coche me compro?»',text:'Fuimos a ver coches y acabamos en las noticias preguntándonos qué coche comprar. La respuesta llegó después, con el Formentor aparcado en la puerta. Y de propina, la prueba de que juntos hasta salimos en la tele.',img:['ifema'],quiz:{q:'¿En qué canal de televisión salimos cuando nos entrevistaron en el Salón del Automóvil?',o:['La 3','La 1','La 5','La 6'],a:3}},
   {k:'javea',place:'Jávea',when:'Junio 2024',date:'29 de junio de 2024',title:'Un verano de agua transparente',text:'Unos días para no hacer nada y hacerlo muy bien: calas de agua cristalina, comidas largas y una tarde en barquito. Si este invierno echas de menos el sol, aquí lo tienes guardado.',img:['javea']},
   {k:'biarritz',place:'Biarritz',when:'Septiembre 2024',date:'8 de septiembre de 2024',title:'Hasta siempre, Fiero',text:'Hay coches, y luego está el Fiero. Su último gran viaje: Burdeos y Biarritz, con las capuchas puestas, el mar de fondo y tú de copiloto. Se despidió a lo grande, como se merecía.',img:['biarritz','burdeos'],lands:[1,0],fx:.6,cap:[null,'De paso por Burdeos: cena en la terraza.'],quiz:{q:'De camino a Biarritz paramos en Burdeos. ¿Qué pedimos para cenar?',o:['Milanesa y pizza','Milanesa y pasta','Pizza y pasta','Sopita y açaí'],a:0}},
-  {k:'florencia',place:'Florencia',when:'Abril 2025',date:'17 de abril de 2025',title:'Una boda, la Toscana y la mejor pasta del mundo',text:'Nos pusimos guapos para la boda de mi hermana, brindamos entre colinas toscanas y descubrimos en Zaza la mejor pasta de nuestra vida. Desde entonces ninguna le llega a la altura.',img:['florencia','zaza'],cap:[null,'Zaza: sillón rojo y carbonara de otro planeta.'],quiz:{q:'¿De qué color era el sillón de Zaza?',o:['Marrón','Rojo','Azul oscuro','Negro'],a:1}},
+  {k:'copenhague',place:'Copenhague',when:'Noviembre 2024',date:'Noviembre de 2024',title:'Hygge en Copenhague',text:'Casitas de colores en Nyhavn, mercadillos de Navidad montándose, jardines de cuento y un frío de los de verdad. El viaje de gorro, abrigo y caras raras para la cámara: el que ya olía a Navidad.',img:['copenhague1','copenhague3','copenhague2'],lands:[1,0,0],cap:[null,null,'Frío danés: cara congelada.']},
+ {k:'florencia',place:'Florencia',when:'Abril 2025',date:'17 de abril de 2025',title:'Una boda, la Toscana y la mejor pasta del mundo',text:'Nos pusimos guapos para la boda de mi hermana, brindamos entre colinas toscanas y descubrimos en Zaza la mejor pasta de nuestra vida. Desde entonces ninguna le llega a la altura.',img:['florencia','zaza'],cap:[null,'Zaza: sillón rojo y carbonara de otro planeta.'],quiz:{q:'¿De qué color era el sillón de Zaza?',o:['Marrón','Rojo','Azul oscuro','Negro'],a:1}},
   {k:'costarica',place:'Costa Rica',when:'Julio 2025',date:'Julio de 2025',title:'El viaje de nuestra vida (por ahora)',text:'Desayunos con vistas, selva, cascadas como esta y un «pura vida» que todavía nos dura. El viaje más grande que hemos hecho juntos, y la prueba de que contigo cualquier aventura sale bien.',img:['costarica1','costarica2'],cap:['Busca a una chica que te mire como Paula mira al desayuno.']},
   {k:'cerdena',place:'Cerdeña',when:'Agosto 2026',date:'2 de agosto de 2026',title:'Atardeceres en Cerdeña',text:'Piedra dorada, mar en calma y uno de esos atardeceres de los que no te quieres mover. Nuestro último viaje hasta ahora… y al tren todavía le queda una parada.',img:['cerdena']},
   {k:'casa',place:'Nuestra casa',when:'Valdebebas',date:'Abril de 2026 · Valdebebas, Madrid',title:'Mi destino favorito',text:'Cajas por todas partes, un taladro en alto y tú con los brazos abiertos: el día que nos fuimos a vivir juntos. De todos los sitios de este mapa, este es mi favorito, porque es contigo. Mi compañera de vida, y de todos los viajes que todavía nos quedan.',img:['casa'],star:1}
@@ -290,7 +294,7 @@ function huntState(){const g=S.g||[];const s1=g.includes('salon'),win=g.includes
   if(last){const all=[...HS[0].o,...HS[1].o];const o=all.find(x=>x[0]===last);heat=o[2];say=o[3];cls=heat>=.8?'hot':heat>=.5?'warm':'cold'}
   return{g,stage,win,wrong,heat,say,cls,r:S.r||[]}}
 /* km: ida y vuelta desde Madrid, en línea recta */
-const GEO={praga:[14.42,50.08],javea:[.17,38.79],biarritz:[-1.56,43.48],florencia:[11.26,43.77],costarica:[-84.09,9.93],cerdena:[8.32,40.56]};
+const GEO={copenhague:[12.57,55.68],praga:[14.42,50.08],javea:[.17,38.79],biarritz:[-1.56,43.48],florencia:[11.26,43.77],costarica:[-84.09,9.93],cerdena:[8.32,40.56]};
 function hav([a,b],[c,d]){const r=Math.PI/180,x=Math.sin((d-b)*r/2)**2+Math.cos(b*r)*Math.cos(d*r)*Math.sin((c-a)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const KM=[];{let t=0;M.forEach((m,i)=>{if(GEO[m.k])t+=2*hav([-3.70,40.42],GEO[m.k]);KM[i]=Math.round(t/10)*10})}
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -316,13 +320,14 @@ const ICON={
    <g ${O} transform="translate(76 0)"><path d="M0 0q6-50-4-92" fill="none" stroke-width="6"/>${[-50,-15,20,55,90].map(a=>`<path d="M-4-92q${(Math.cos(a*Math.PI/180)*34).toFixed(0)} -14 ${(Math.cos(a*Math.PI/180)*60).toFixed(0)} ${(Math.sin(a*Math.PI/180)*36).toFixed(0)}" fill="none" stroke="#2f6b3e" stroke-width="8" stroke-linecap="round"/>`).join('')}</g>`,
  cerdena:`<g ${O}><circle cx="44" cy="-40" r="26" fill="#f4945a"/><rect x="-40" y="-100" width="50" height="100" fill="#d9b77e"/>${[0,1,2].map(i=>`<rect x="${-42+i*20}" y="-114" width="12" height="14" fill="#d9b77e"/>`).join('')}<rect x="-22" y="-60" width="14" height="22" fill="#5a3b22"/><path d="M-70 4q14-8 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#2f6f8f"/></g>`,
  cita:`<g ${O}><g transform="rotate(-14 -20 -10)"><path d="M-44-78h40l-20 30z" fill="#fbe3a0"/><path d="M-24-48v38M-36-10h24"/></g><g transform="rotate(14 20 -10)"><path d="M4-78h40l-20 30z" fill="#f4a3b8"/><path d="M24-48v38M12-10h24"/></g><circle cx="-30" cy="-72" r="4" fill="#c8323a"/><path d="M0-104c-6-10-20-4-11 7l11 10 11-10c9-11-5-17-11-7z" fill="#e03a3a"/></g>`,
+ copenhague:`<g ${O}>${[['#c8323a',-60],['#f2b33d',-34],['#2f8a5b',-8],['#3f6fb0',18],['#e07a3a',44]].map(([c,x])=>`<rect x="${x}" y="-86" width="26" height="72" fill="${c}"/><path d="M${x-2}-86l15-20 15 20z" fill="#7a2a22"/><rect x="${x+6}" y="-74" width="6" height="8" fill="#ffd36b" stroke-width="1"/><rect x="${x+14}" y="-58" width="6" height="8" fill="#ffd36b" stroke-width="1"/>`).join('')}<path d="M-70-14h140" /><path d="M-40 4h56l-8 10h-40z" fill="#fbf6ec"/><path d="M-12 4v-38l20 30z" fill="#fbf6ec"/><path d="M-80 18q14-8 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#2f6f8f"/></g>`,
  ifema:`<g ${O}><rect x="-60" y="-96" width="120" height="78" rx="8" fill="#2a1d12"/><rect x="-52" y="-88" width="104" height="62" rx="4" fill="#9fd6ff"/><path d="M-34-40q2-12 16-12h30q12 0 16 10l10 2q4 2 4 8h-80z" fill="#c8323a" stroke-width="2"/><circle cx="-20" cy="-30" r="6" fill="#2a1d12" stroke="none"/><circle cx="22" cy="-30" r="6" fill="#2a1d12" stroke="none"/><path d="M-16-18h32l8 18h-48z" fill="#5a3b22"/><circle cx="40" cy="-80" r="6" fill="#ff4b4b" stroke="none"/></g>`,
  casa:`<g ${O}><rect x="-60" y="-70" width="120" height="70" fill="#f1e4c6"/><path d="M-74-70 0-126 74-70Z" fill="#c8323a"/><path d="M-74-70 0-126 74-70" fill="none" stroke="#fff" stroke-width="6"/><rect x="-44" y="-56" width="36" height="36" fill="#ffd36b"/><path d="M-26-54l-12 30h24z" fill="#2f6b3e" stroke-width="1.5"/><circle cx="-26" cy="-56" r="3" fill="#e8b84a" stroke="none"/><rect x="14" y="-44" width="28" height="44" fill="#7a2a22"/><circle cx="28" cy="-56" r="9" fill="none" stroke="#2f6b3e" stroke-width="4"/></g>
    <path d="M0-170c-10-16-32-6-18 12l18 16 18-16c14-18-8-28-18-12z" fill="#e03a3a" stroke="#5a3b22" stroke-width="2.5"/>
    <path d="M0-212l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#e8b84a" stroke="#5a3b22" stroke-width="2"/>`
 };
 /* desplazamiento del dibujo respecto al punto (en unidades de mapa) */
-const OFF={cita:[-40,-12,.28],ifema:[44,-14,.28],polo:[0,-6,1.2],praga:[-60,-14,.42],javea:[26,40,.38],biarritz:[-70,-10,.38],florencia:[22,-18,.38],costarica:[46,-8,.6],cerdena:[44,30,.36],casa:[30,40,.34]};
+const OFF={copenhague:[-52,-6,.34],cita:[-40,-12,.28],ifema:[44,-14,.28],polo:[0,-6,1.2],praga:[-60,-14,.42],javea:[26,40,.38],biarritz:[-70,-10,.38],florencia:[22,-18,.38],costarica:[46,-8,.6],cerdena:[44,30,.36],casa:[30,40,.34]};
 
 /* ---------- tren ---------- */
 const TRAIN=`<g transform="translate(-40 0)" stroke="#2a1d12" stroke-width="2.5" stroke-linejoin="round">
@@ -428,14 +433,14 @@ function addIcon(k,anim){
     h+=`<g transform="translate(${x} ${y})"><circle r="20" fill="url(#cl)" opacity=".8"/><path d="M0-17v-8" stroke="#e8b84a" stroke-width="1"/><circle r="8" fill="#d8262e" stroke="#8a1a12" stroke-width="1"/><rect x="-3" y="-12" width="6" height="4" rx="1" fill="#e8b84a"/><path d="M-6 1q6 4 12 0" stroke="#e8b84a" stroke-width="1.2" fill="none"/><circle cx="-3" cy="-3" r="2.2" fill="#fff" opacity=".75"/></g>`;
     const m=M.find(q=>q.k===k);const big=k==='costarica'?20:k==='casa'?9:['cita','ifema'].includes(k)?7:10;
     const LP={cita:[x-12,y+3,'end'],ifema:[x+12,y+3,'start'],casa:[x,y+big+11,'middle']}[k]||[x,y+big+12,'middle'];
-    h+=`<text x="${LP[0]}" y="${LP[1]}" text-anchor="${LP[2]}" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="${big}" fill="#fff7e6" stroke="#0d2238" stroke-width="${big<9?2.5:3.5}" paint-order="stroke">${esc(k==='ifema'?'IFEMA':m.place)}</text>`;
+    $('#labels').insertAdjacentHTML('beforeend',`<text class="${anim?'lbl new':'lbl'}" x="${LP[0]}" y="${LP[1]}" text-anchor="${LP[2]}" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="${big}" fill="#fff7e6" stroke="#0d2238" stroke-width="${big<9?2.5:3.5}" paint-order="stroke">${esc(k==='ifema'?'IFEMA':m.place)}</text>`);
   }
   g.innerHTML=h;$('#icons').appendChild(g);iconEls[k]=g;
 }
 
 /* ---------- cámara y vuelo ---------- */
 const SEQ=['polo',...M.map(m=>m.k)];
-const STOP_S={cita:220,ifema:220,polo:520,praga:300,javea:300,biarritz:300,florencia:300,costarica:420,cerdena:300,casa:240};
+const STOP_S={copenhague:300,cita:220,ifema:220,polo:520,praga:300,javea:300,biarritz:300,florencia:300,costarica:420,cerdena:300,casa:240};
 const ptOf=i=>MAP.p[SEQ[i+1]];
 let cam={x:0,y:0,s:600},anim=null,moving=false,legs=[];
 function asp(){const m=$('#map');return (m.clientWidth||innerWidth)/(m.clientHeight||innerHeight)}
@@ -446,7 +451,7 @@ function applyCam(){const a=asp();let w,h;if(a>=1){h=cam.s;w=cam.s*a}else{w=cam.
 function ctrlOf(A,B){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);let nx=dy/d,ny=-dx/d;if(ny>0){nx=-nx;ny=-ny}return[mx+nx*d*.28,my+ny*d*.28]}
 const bez=(A,C,B,t)=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
 let trainAt={x:0,y:0,ang:0,flip:false};
-const TOFF={cita:[80,-40],ifema:[30,-80],polo:[170,25],praga:[80,-30],javea:[-70,-40],biarritz:[78,-24],florencia:[-62,30],costarica:[-80,-70],cerdena:[-66,-40],casa:[-75,30]};
+const TOFF={copenhague:[80,-30],cita:[80,-40],ifema:[30,-80],polo:[170,25],praga:[80,-30],javea:[-70,-40],biarritz:[78,-24],florencia:[-62,30],costarica:[-80,-70],cerdena:[-66,-40],casa:[-75,30]};
 function tpos(i){const k=SEQ[i+1],p=MAP.p[k],o=TOFF[k],f=STOP_S[k]/300;return[p[0]+o[0]*f,p[1]+o[1]*f]}
 function placeTrain(x,y,ang,flip,t){const k=Math.min(cam.s,700)/1080*1.1;const bob=Math.sin(t/300)*4*k;$('#tr').setAttribute('transform',`translate(${x.toFixed(1)} ${(y+bob).toFixed(1)}) rotate(${(ang*180/Math.PI).toFixed(1)}) scale(${flip?-k:k} ${k})`);trainAt={x,y,ang,flip}}
 function legPath(i){const A=ptOf(i-1),B=ptOf(i),C=ctrlOf(A,B);return `M${A[0]} ${A[1]}Q${C[0].toFixed(1)} ${C[1].toFixed(1)} ${B[0]} ${B[1]}`}
@@ -486,7 +491,7 @@ function stamp(m,i){return `<svg class="stamp" viewBox="0 0 120 140" aria-hidden
 function showCard(i){
   const m=M[i];
   const sp=m.star?`<div class="sparks">${Array.from({length:14},(_,j)=>`<i style="left:${(j*37)%100}%;top:${(j*53)%100}%;animation-delay:${(j%5)*.3}s"></i>`).join('')}</div>`:'';
-  $('#card').innerHTML=`<div id="pc" class="${m.star?'star':''}">${sp}${stamp(m,i)}<div class="ph${m.img.length>1?' two':''}${m.land?' land':''}${m.art?' artp':''}">${m.art?`<figure class="art">${ART[m.art]}</figure>`:''}${m.img.map((s,j)=>`<figure class="${m.lands&&m.lands[j]?'l':''}"><img src="img/${s}.jpg" alt="${esc(m.place)}">${m.cap&&m.cap[j]?`<figcaption>${esc(m.cap[j])}</figcaption>`:''}</figure>`).join('')}</div>
+  $('#card').innerHTML=`<div id="pc" class="${m.star?'star':''}">${sp}${stamp(m,i)}<div class="ph${m.img.length>2?' three':m.img.length>1?' two':''}${m.land?' land':''}${m.art?' artp':''}">${m.art?`<figure class="art">${ART[m.art]}</figure>`:''}${m.img.map((s,j)=>`<figure class="${m.lands&&m.lands[j]?'l':''}"><img src="img/${s}.jpg" alt="${esc(m.place)}">${m.cap&&m.cap[j]?`<figcaption>${esc(m.cap[j])}</figcaption>`:''}</figure>`).join('')}</div>
   <div class="tx"><div class="k">${m.star?'Destino final':`Parada ${i+1} de ${N-1}`} · ${esc(m.when)}</div><h2>${esc(m.place)}</h2><div class="d">${esc(m.date)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div></div>`;
   $('#card').classList.add('on');
 }
@@ -508,7 +513,7 @@ function revealQuiz(i){if(qShown!==i||qRevealed===i)return;qRevealed=i;const q=M
   if(ok){SND.star();$('#quiz .confetti').innerHTML=Array.from({length:60},(_,k)=>`<i style="left:${(k*37)%100}%;background:${['#e8b84a','#c8323a','#5ef2a0','#fff','#8fd0ff'][k%5]};animation-delay:${(k%12)*.06}s;animation-duration:${1.6+(k%5)*.3}s"></i>`).join('')}else SND.wrong();
   setTimeout(()=>{if(S.p===i&&!moving){$('#quiz').classList.remove('on');qShown=-1;showCard(i)}},3400);ui()}
 function showStats(){const ok=Object.entries(S.a).filter(([i,v])=>M[i]&&M[i].quiz&&M[i].quiz.a===v).length;const tot=KM[N-1];
-  const items=[[tot,'km juntos',`el ${Math.round(tot/40075*100)} % de una vuelta al mundo`],[6,'viajes','y los que vienen'],[4,'países nuevos','Chequia, Francia, Italia y Costa Rica'],[1,'vez en la tele','famosos por un día'],[1,'casa','la mejor parada'],[ok,`de ${QN} retos`,ok===QN?'¡pleno!':'nada mal']];
+  const items=[[tot,'km juntos',`el ${Math.round(tot/40075*100)} % de una vuelta al mundo`],[7,'viajes','y los que vienen'],[5,'países nuevos','Chequia, Francia, Dinamarca, Italia y Costa Rica'],[1,'vez en la tele','famosos por un día'],[1,'casa','la mejor parada'],[ok,`de ${QN} retos`,ok===QN?'¡pleno!':'nada mal']];
   $('#stats').innerHTML=`<div class="lab">El viaje en números</div><div class="grid">${items.map(([n,l,s])=>`<div><b data-n="${n}">0</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>`;
   $('#stats').classList.add('on');const t0=performance.now();const els=[...$('#stats').querySelectorAll('b[data-n]')];
   (function cnt(now){const k=Math.min(1,(now-t0)/2200),e=1-Math.pow(1-k,3);els.forEach(b=>b.textContent=fmt(+b.dataset.n*e));if(k<1)requestAnimationFrame(cnt)})(t0)}
@@ -518,7 +523,7 @@ function arrive(){
   if(p>=0&&p<N){addIcon(SEQ[p+1],true);const m=M[p];m.star?SND.star():SND.arrive();
     setBoard(m.star?'Navidad 2026':m.when,m.star?'Destino final: nuestra casa, Valdebebas.':`Parada ${p+1} de ${N-1}: ${m.place}.${KM[p]?' · '+fmt(KM[p])+' km juntos':''}`);
     setTimeout(()=>{if(S.p!==p||moving)return;markArrived(p);if(pending(p))showQuiz(p);else if(M[p].quiz&&qShown!==p&&qRevealed!==p){showQuiz(p);qRevealed=-1;revealQuiz(p)}else showCard(p)},m.star?1400:900)}
-  else if(p===OVER){setBoard('3 años y medio, 6 viajes y una casa','Y todas las vías acaban en el mismo sitio.');setTimeout(()=>{if(S.p===OVER&&!moving){markArrived(OVER);showStats()}},900)}
+  else if(p===OVER){setBoard('3 años y medio, 7 viajes y una casa','Y todas las vías acaban en el mismo sitio.');setTimeout(()=>{if(S.p===OVER&&!moving){markArrived(OVER);showStats()}},900)}
   else if(p===NEXT){setBoard('Verano 2027','Próxima parada: China.');SND.star();setTimeout(()=>{if(S.p===NEXT&&!moving){markArrived(NEXT);$('#china').classList.add('on')}},900)}
   ui();
 }

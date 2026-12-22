@@ -82,6 +82,9 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #china .when{font-family:Fraunces,serif;font-style:italic;font-size:clamp(22px,2.4vw,42px);color:#ffd36b;margin:0}
 #china p{font-size:clamp(16px,1.5vw,27px);line-height:1.5;margin:.8em auto 0;max-width:30em}
 @media(max-width:760px){#quiz .opts{grid-template-columns:1fr}#stats{top:auto;bottom:90px;transform:none;right:5vw}}
+#prev{position:absolute;left:50%;bottom:clamp(80px,13vh,150px);transform:translateX(-50%);z-index:4;width:min(1100px,90vw);text-align:center;pointer-events:none}
+#prev p{margin:0;display:inline-block;padding:.6em 1.2em;border-radius:16px;background:rgba(8,22,40,.82);border:1px solid rgba(232,184,74,.6);color:#fff7e6;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.3vw,44px);line-height:1.25;animation:fadeup .8s ease both}
+#gm text{font-family:Fraunces,Georgia,serif;font-weight:700}
 #intro{position:absolute;left:50%;top:50%;z-index:4;width:min(980px,92vw);transform:translate(-50%,-55%);text-align:center;padding:clamp(22px,4vh,56px) clamp(20px,4vw,64px);border-radius:22px;background:radial-gradient(120% 120% at 50% 0%,rgba(30,70,110,.92),rgba(8,22,40,.94));border:2px solid rgba(232,184,74,.75);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(232,184,74,.18);color:#f6efe2;display:none}
 #intro.on{display:block;animation:introIn 1.1s ease both}
 @keyframes introIn{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}to{opacity:1;transform:translate(-50%,-55%)}}
@@ -120,6 +123,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
     <g id="trails" fill="none" stroke="#f3c652" stroke-linecap="round"></g>
     <g id="puffs"></g>
     <g id="train"></g>
+    <g id="ghost" fill="none" stroke="#dbe9f5" stroke-linecap="round" opacity=".75"><path id="gp"/></g>
+    <g id="gm"></g>
     <g id="labels"></g>
   </svg>
   <div id="paper"></div><div id="vig"></div>
@@ -136,6 +141,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
     <g transform="translate(250 40)"><path d="M-40 60h80M-30 60v-30h60v30M-50 30l50-22 50 22zM-34 8h68l-34-24z" fill="#8a1a12" stroke="#e8b84a" stroke-width="2.5"/></g>
     <g fill="#e03a3a" stroke="#e8b84a" stroke-width="2"><ellipse cx="60" cy="50" rx="18" ry="22"/><ellipse cx="110" cy="34" rx="14" ry="18"/><ellipse cx="160" cy="58" rx="16" ry="20"/></g><path d="M60 28V0M110 16V0M160 38V0" stroke="#e8b84a" stroke-width="2"/></svg>
     <div class="lab">Próximo destino</div><h2>China</h2><p class="when">Verano de 2027</p><p>El Expreso ya tiene su próxima ruta: tú y yo, la Gran Muralla, farolillos rojos y todos los dumplings que nos quepan. Ve haciendo la maleta.</p></div>
+  <div id="prev" aria-live="polite"></div>
   <div id="hint"><i></i><span id="hintT">Escanea tu billete para empezar el viaje</span></div>
   <button id="next" type="button">Empezar el viaje</button>
 </section>
@@ -282,15 +288,15 @@ const M=[
   {k:'biarritz',place:'Biarritz',when:'Septiembre 2024',date:'8 de septiembre de 2024',title:'Hasta siempre, Fiero',text:'Hay coches, y luego está el Fiero. Su último gran viaje: Burdeos y Biarritz, con las capuchas puestas, el mar de fondo y tú de copiloto. Se despidió a lo grande, como se merecía.',img:['biarritz','burdeos'],lands:[1,0],fx:.6,cap:[null,'De paso por Burdeos: cena en la terraza.'],quiz:{q:'De camino a Biarritz paramos en Burdeos. ¿Qué pedimos para cenar?',o:['Milanesa y pizza','Milanesa y pasta','Pizza y pasta','Sopita y açaí'],a:0}},
   {k:'copenhague',place:'Copenhague',when:'Noviembre 2024',date:'Noviembre de 2024',title:'Hygge en Copenhague',text:'Casitas de colores en Nyhavn, mercadillos de Navidad montándose, jardines de cuento y un frío de los de verdad. El viaje de gorro, abrigo y caras raras para la cámara: el que ya olía a Navidad.',img:['copenhague1','copenhague3','copenhague2'],lands:[1,0,0],cap:[null,null,'Frío danés: cara congelada.'],quiz:{q:'¿Qué ponía en la pizarra de Dory?',o:['Just keep drinking, just keep drinking','I’ll never drink again… Oh, look, Fireball!!!','Coffee first, decisions later','Lost my memory, found a beer'],a:1,img:'dory',cap:'Dory lo tenía claro.'}},
  {k:'florencia',place:'Florencia',when:'Abril 2025',date:'17 de abril de 2025',title:'Una boda, la Toscana y la mejor pasta del mundo',text:'Nos pusimos guapos para la boda de mi hermana, brindamos entre colinas toscanas y descubrimos en Zaza la mejor pasta de nuestra vida. Desde entonces ninguna le llega a la altura.',img:['florencia','zaza'],cap:[null,'Zaza: sillón rojo y carbonara de otro planeta.'],quiz:{q:'¿De qué color era el sillón de Zaza?',o:['Marrón','Rojo','Azul oscuro','Negro'],a:1}},
-  {k:'costarica',place:'Costa Rica',when:'Julio 2025',date:'Julio de 2025',title:'El viaje de nuestra vida (por ahora)',text:'Desayunos con vistas, selva, cascadas como esta y un «pura vida» que todavía nos dura. El viaje más grande que hemos hecho juntos, y la prueba de que contigo cualquier aventura sale bien.',img:['costarica1','costarica2'],cap:['Busca a una chica que te mire como Paula mira al desayuno.']},
-  {k:'cerdena',place:'Cerdeña',when:'Agosto 2026',date:'2 de agosto de 2026',title:'Atardeceres en Cerdeña',text:'Piedra dorada, mar en calma y uno de esos atardeceres de los que no te quieres mover. Nuestro último viaje hasta ahora… y al tren todavía le queda una parada.',img:['cerdena']},
+  {k:'costarica',place:'Costa Rica',when:'Julio 2025',date:'Julio de 2025',title:'El viaje de nuestra vida (por ahora)',text:'Desayunos con vistas, selva, cascadas como esta y un «pura vida» que todavía nos dura. El viaje más grande que hemos hecho juntos, y la prueba de que contigo cualquier aventura sale bien.',img:['costarica1','costarica2'],cap:['Busca a una chica que te mire como Paula mira al desayuno.'],quiz:{q:'¿Cómo se llamaba nuestro restaurante favorito de Monteverde?',o:['La Cabaña','Soda La Amistad','Pollolandia','Cocinita'],a:1,img:'monteverde',cap:'Soda La Amistad: nuestro rincón en Monteverde.'}},
+  {k:'cerdena',place:'Cerdeña',when:'Agosto 2026',date:'2 de agosto de 2026',title:'Atardeceres en Cerdeña',text:'Piedra dorada, mar en calma y uno de esos atardeceres de los que no te quieres mover. Nuestro último viaje hasta ahora… y al tren todavía le queda una parada.',img:['cerdena'],quiz:{q:'¿Qué pendientes llevabas el día que estuvimos en el barco?',o:['Círculos dorados','Cerezas','Corazón rojo','Palos dorados'],a:1,img:'barco',cap:'Las cerezas, en primera fila.'}},
   {k:'casa',place:'Nuestra casa',when:'Valdebebas',date:'Abril de 2026 · Valdebebas, Madrid',title:'Mi destino favorito',text:'Cajas por todas partes, un taladro en alto y tú con los brazos abiertos: el día que nos fuimos a vivir juntos. De todos los sitios de este mapa, este es mi favorito, porque es contigo. Mi compañera de vida, y de todos los viajes que todavía nos quedan.',img:['casa'],star:1}
 ];
 const N=M.length,OVER=N,NEXT=N+1,FIN=N+2,HUNT=N+3;
 const QN=M.filter(m=>m.quiz).length;
 const HS=[{q:'¿En qué habitación está?',ok:'salon',o:[['cocina','La cocina',.15,'Frío, frío… ahí solo hay turrones.'],['dormitorio','El dormitorio',.3,'Frío. Buen intento.'],['bano','El baño',.05,'¡Congelado!'],['pasillo','El pasillo',.45,'Templado… se nota algo de calorcito de fondo.'],['entrada','La entrada',.25,'Frío. Ahí lo único escondido son las llaves.'],['salon','El salón',.65,'¡Caliente! Ahora, ¿dónde exactamente?']]},
  {q:'¿Y en qué parte del salón?',ok:'arbol',o:[['sofa','En el sofá',.55,'Templado. Ahí solo hay cojines y mantas.'],['cortinas','Detrás de las cortinas',.35,'Frío. Detrás de las cortinas solo hay polvo.'],['tele','En el mueble de la tele',.75,'Caliente… pero no.'],['estanteria','En la estantería',.5,'Templado tirando a frío.'],['mesa','Debajo de la mesa',.65,'Templado… vas bien, pero no es ahí.'],['arbol','Debajo del árbol',1,'¡Te quemas!']]}];
-const PISTAS=['Búscalo donde la casa pasa más horas despierta.','Este mes tenemos un inquilino nuevo que no paga alquiler y se irá en enero.','De noche brilla, pero no es una lámpara… aunque lleva una estrella en la cabeza.','A sus pies se guardan las sorpresas.'];
+const PISTAS=['Está en el sitio de casa donde más tiempo pasamos juntos.','Mira más abajo de lo que crees.','En esa habitación hay algo verde que solo vive con nosotros un mes al año.','Donde se juntan las luces y los regalos.'];
 function huntState(){const g=S.g||[];const s1=g.includes('salon'),win=g.includes('arbol');const stage=s1?1:0;const wrong=g.filter(x=>x!=='salon'&&x!=='arbol').length;const last=g[g.length-1];let heat=.25,say='',cls='';
   if(last){const all=[...HS[0].o,...HS[1].o];const o=all.find(x=>x[0]===last);heat=o[2];say=o[3];cls=heat>=.8?'hot':heat>=.5?'warm':'cold'}
   return{g,stage,win,wrong,heat,say,cls,r:S.r||[]}}
@@ -303,7 +309,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isMando=location.hash==='#mando';
 const SVGNS='http://www.w3.org/2000/svg';
-let S={p:-1,m:-1,a:{},g:[],r:[],at:-1},MAP=null;
+let S={p:-1,m:-1,a:{},g:[],r:[],at:-1,c:{},pv:0},MAP=null;
 
 /* ---------- ilustraciones (unidades locales, base en 0,0) ---------- */
 const O='stroke="#5a3b22" stroke-width="2.5" stroke-linejoin="round"';
@@ -448,7 +454,7 @@ function asp(){const m=$('#map');return (m.clientWidth||innerWidth)/(m.clientHei
 function overviewCam(){const V=Object.entries(MAP.p).filter(([k])=>k!=='china').map(([,v])=>v);const xs=V.map(p=>p[0]),ys=V.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const a=asp();const s=Math.max((y1-y0)*1.25,(x1-x0)*1.12/Math.max(a,1),(x1-x0)*1.12);const s0=a>=1?Math.max((y1-y0)*1.25,(x1-x0)*1.12/a):(x1-x0)*1.12;if(a>=1.2){const s=s0*1.12;return{x:(x0+x1)/2+s*a*.13,y:(y0+y1)/2+s*.03,s}}return{x:(x0+x1)/2,y:(y0+y1)/2,s:s0}}
 function stopCam(i){const p=ptOf(i),k=SEQ[i+1];const a=asp();return{x:p[0]+(a>=1?STOP_S[k]*a*.08:0),y:p[1]-STOP_S[k]*.06,s:STOP_S[k]}}
 function applyCam(){const a=asp();let w,h;if(a>=1){h=cam.s;w=cam.s*a}else{w=cam.s;h=cam.s/a}const W=$('#map').clientWidth||innerWidth,sc=W/w,x0=cam.x-w/2,y0=cam.y-h/2;$('#world').style.transform=`translate3d(${(-x0*sc).toFixed(2)}px,${(-y0*sc).toFixed(2)}px,0) scale(${sc.toFixed(5)})`;$('#map').setAttribute('viewBox',`${(cam.x-w/2).toFixed(1)} ${(cam.y-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-  const k=cam.s/1080,tr=$('#trails').style;tr.setProperty('--w',(4.5*k).toFixed(2)+'px');tr.setProperty('--da',`${(14*k).toFixed(1)}px ${(9*k).toFixed(1)}px`)}
+  const k=cam.s/1080,tr=$('#trails').style;tr.setProperty('--w',(4.5*k).toFixed(2)+'px');tr.setProperty('--da',`${(14*k).toFixed(1)}px ${(9*k).toFixed(1)}px`);const gp=$('#gp');if(gp){gp.setAttribute('stroke-width',(3*k).toFixed(2));gp.setAttribute('stroke-dasharray',`${(4*k).toFixed(1)} ${(10*k).toFixed(1)}`)}}
 function ctrlOf(A,B){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);let nx=dy/d,ny=-dx/d;if(ny>0){nx=-nx;ny=-ny}return[mx+nx*d*.28,my+ny*d*.28]}
 const bez=(A,C,B,t)=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
 let trainAt={x:0,y:0,ang:0,flip:false};
@@ -479,6 +485,7 @@ function frame(now){
     if(now-lastPuff>110){lastPuff=now;const k=Math.min(cam.s,700)/1080*1.1;const cx2=T[0]+(flip?-25:25)*k,cy2=T[1]-70*k;puffs.push({x:cx2,y:cy2,r:8*k,b:now});for(let j=0;j<2;j++)puffs.push({x:T[0]+(flip?200:-200)*k+(Math.random()-.5)*40*k,y:T[1]-20*k+(Math.random()-.5)*40*k,r:(3+Math.random()*4)*k,b:now,sp:1})}
     if(t>=1){anim=null;moving=false;$('#viaje').classList.remove('fly');try{$('#wsvg').unpauseAnimations()}catch(e){}a.done&&a.done()}
   }else if(S.p<=N-1||S.p===-1){placeTrain(trainAt.x,trainAt.y,0,false,now)}
+  previewTick(now);
   /* humo */
   let h='';for(let i=puffs.length-1;i>=0;i--){const q=puffs[i],age=(now-q.b)/1600;if(age>=1){puffs.splice(i,1);continue}if(q.sp){const r=q.r*(1-age*.6),x=q.x,y=q.y+age*q.r*3;h+=`<path d="M${x} ${(y-r*2).toFixed(1)}L${(x+r*.5).toFixed(1)} ${(y-r*.5).toFixed(1)}L${(x+r*2).toFixed(1)} ${y}L${(x+r*.5).toFixed(1)} ${(y+r*.5).toFixed(1)}L${x} ${(y+r*2).toFixed(1)}L${(x-r*.5).toFixed(1)} ${(y+r*.5).toFixed(1)}L${(x-r*2).toFixed(1)} ${y}L${(x-r*.5).toFixed(1)} ${(y-r*.5).toFixed(1)}Z" fill="#ffe08a" opacity="${(1-age).toFixed(2)}"/>`;continue}
     h+=`<circle cx="${q.x.toFixed(1)}" cy="${(q.y-age*30*q.r/8).toFixed(1)}" r="${(q.r*(1+age*2.2)).toFixed(1)}" fill="#f4f8fb" opacity="${(0.75*(1-age)).toFixed(2)}"/>`}
@@ -509,22 +516,36 @@ function showQuiz(i){const m=M[i],q=m.quiz;qShown=i;qRevealed=-1;
   $('#quiz').classList.remove('win','lose');$('#quiz').classList.add('on');}
 function revealQuiz(i){if(qShown!==i||qRevealed===i)return;qRevealed=i;const q=M[i].quiz,ch=S.a[i],ok=ch===q.a;
   $('#quiz').querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok');else if(j===ch)b.classList.add('ko')});
-  $('#qres').textContent=ok?'¡Correcto! Postal desbloqueada.':`¡Casi! Era «${q.o[q.a]}». Postal desbloqueada igualmente.`;
+  const nx=peerOK&&!isMando?' Pulsa «Continuar» en tu móvil.':' Pulsa «Continuar».';$('#qres').textContent=(ok?'¡Correcto! Postal desbloqueada.':`¡Casi! Era «${q.o[q.a]}». Postal desbloqueada igualmente.`)+nx;
   $('#quiz').classList.toggle('win',ok);$('#quiz').classList.toggle('lose',!ok);
   if(ok){SND.star();$('#quiz .confetti').innerHTML=Array.from({length:60},(_,k)=>`<i style="left:${(k*37)%100}%;background:${['#e8b84a','#c8323a','#5ef2a0','#fff','#8fd0ff'][k%5]};animation-delay:${(k%12)*.06}s;animation-duration:${1.6+(k%5)*.3}s"></i>`).join('')}else SND.wrong();
   const pf=q.img;if(pf)setTimeout(()=>{if(qShown!==i)return;const o=$('#quiz .opts');if(o)o.outerHTML=`<div class="proof"><figure><img src="img/${pf}.jpg" alt="La prueba"><figcaption>${esc(q.cap||'La prueba')}</figcaption></figure><div class="ans"><small>Respuesta correcta</small><b>${esc(q.o[q.a])}</b></div></div>`},1600);
-  setTimeout(()=>{if(S.p===i&&!moving){$('#quiz').classList.remove('on');qShown=-1;showCard(i)}},pf?7600:3400);ui()}
+  ui()}
 function showStats(){const ok=Object.entries(S.a).filter(([i,v])=>M[i]&&M[i].quiz&&M[i].quiz.a===v).length;const tot=KM[N-1];
   const items=[[tot,'km juntos',`el ${Math.round(tot/40075*100)} % de una vuelta al mundo`],[7,'viajes','y los que vienen'],[5,'países nuevos','Chequia, Francia, Dinamarca, Italia y Costa Rica'],[1,'vez en la tele','famosos por un día'],[1,'casa','la mejor parada'],[ok,`de ${QN} retos`,ok===QN?'¡pleno!':'nada mal']];
   $('#stats').innerHTML=`<div class="lab">El viaje en números</div><div class="grid">${items.map(([n,l,s])=>`<div><b data-n="${n}">0</b><span>${l}</span><small>${s}</small></div>`).join('')}</div>`;
   $('#stats').classList.add('on');const t0=performance.now();const els=[...$('#stats').querySelectorAll('b[data-n]')];
   (function cnt(now){const k=Math.min(1,(now-t0)/2200),e=1-Math.pow(1-k,3);els.forEach(b=>b.textContent=fmt(+b.dataset.n*e));if(k<1)requestAnimationFrame(cnt)})(t0)}
-function markArrived(p){if(isMando||S.p!==p||S.at===p)return;S.at=p;stamp_=Date.now();publish()}
+let preDone=false,preT0=0,preOn=false,preMsg=-1;
+const PRE=['Esta noche, el Expreso de Navidad recorre nuestra historia.',`${N-1} paradas desde 2023 hasta hoy, y un destino final ★. Unas las recordarás enseguida… otras te sorprenderán.`,(QN>=N-1?'En cada parada habrá un reto':`En ${QN} paradas habrá un reto`)+': contesta desde tu móvil para desbloquear la postal.','Al final del trayecto te espera algo más. ¿Lista? Papá Noel ya ha encendido la locomotora.'];
+function ghostPts(){return [MAP.p.polo,...M.map((_,i)=>ptOf(i))]}
+function drawGhost(L){/* L: tramos completados (0..N) */const P=ghostPts();let d=`M${P[0][0]} ${P[0][1]}`;
+  for(let i=0;i<N;i++){const f=Math.max(0,Math.min(1,L-i));if(f<=0)break;const A=P[i],B=P[i+1],C=ctrlOf(A,B);for(let s=1;s<=24;s++){const q=bez(A,C,B,f*s/24);d+=` L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}}
+  $('#gp').setAttribute('d',d);
+  const k=Math.min(cam.s,1400)/1080;let mk='';for(let i=0;i<N;i++){if(L<i+1||i<=S.m)continue;const[x,y]=P[i+1];const r=(i===N-1?15:12)*k*1.4;mk+=`<g transform="translate(${x} ${y})"><circle r="${r.toFixed(1)}" fill="#0d2238" stroke="#e8b84a" stroke-width="${(2*k).toFixed(2)}"/><text y="${(r*.38).toFixed(1)}" text-anchor="middle" font-size="${(r*1.15).toFixed(1)}" fill="#e8b84a">${i===N-1?'★':'?'}</text></g>`}
+  $('#gm').innerHTML=mk}
+function startPreview(){if(preOn||preDone)return;preOn=true;$('#intro').classList.remove('on');
+  fly(-1,-1,false,()=>{preT0=performance.now();ui()});const a=anim;a.A=a.B=a.C=MAP.p.polo;a.TA=a.TB=a.TC=[trainAt.x,trainAt.y];a.c1=overviewCam();a.peak=a.c1.s;a.dur=3200;ui()}
+function previewTick(now){if(!preOn||!preT0)return;const t=(now-preT0)/1000,L=Math.min(N,t/9*N);drawGhost(L);
+  const mi=Math.min(PRE.length-1,Math.floor(t/2.6));if(mi!==preMsg){preMsg=mi;$('#prev').innerHTML=`<p>${esc(PRE[mi])}</p>`}
+  if(t>=10.5){preOn=false;preDone=true;drawGhost(N);markArrived('pv');ui()}}
+function markArrived(p){if(isMando||(p!=='pv'&&S.p!==p)||S.at===p)return;S.at=p;stamp_=Date.now();publish()}
 function arrive(){
   const p=S.p;
+  if(p===-1&&S.pv&&!preDone&&!preOn&&MAP)startPreview();
   if(p>=0&&p<N){addIcon(SEQ[p+1],true);const m=M[p];m.star?SND.star():SND.arrive();
     setBoard(m.star?'Navidad 2026':m.when,m.star?'Destino final: nuestra casa, Valdebebas.':`Parada ${p+1} de ${N-1}: ${m.place}.${KM[p]?' · '+fmt(KM[p])+' km juntos':''}`);
-    setTimeout(()=>{if(S.p!==p||moving)return;markArrived(p);if(pending(p))showQuiz(p);else if(M[p].quiz&&qShown!==p&&qRevealed!==p){showQuiz(p);qRevealed=-1;revealQuiz(p)}else showCard(p)},m.star?1400:900)}
+    setTimeout(()=>{if(S.p!==p||moving)return;markArrived(p);if(pending(p))showQuiz(p);else if(M[p].quiz&&!S.c[p]){showQuiz(p);qRevealed=-1;revealQuiz(p)}else showCard(p)},m.star?1400:900)}
   else if(p===OVER){setBoard('3 años y medio, 7 viajes y una casa','Y todas las vías acaban en el mismo sitio.');setTimeout(()=>{if(S.p===OVER&&!moving){markArrived(OVER);showStats()}},900)}
   else if(p===NEXT){setBoard('Verano 2027','Próxima parada: China.');SND.star();setTimeout(()=>{if(S.p===NEXT&&!moving){markArrived(NEXT);$('#china').classList.add('on')}},900)}
   ui();
@@ -538,8 +559,8 @@ function travel(){
     else if(p===NEXT){cam={x:2300,y:880,s:1000};trainAt={x:MAP.p.china[0],y:MAP.p.china[1]-20}}
     else{cam=stopCam(p);const t=tpos(p);trainAt={x:t[0],y:t[1]}}
     applyCam();atI=p;arrive();return}
-  if(p===atI){if(!moving){if(p>=0&&p<N&&qShown===p&&S.a[p]!=null)revealQuiz(p);else if(!(p>=0&&p<N&&(qShown===p||$('#card').classList.contains('on'))))arrive()}return}
-  hideOverlays();
+  if(p===atI){if(!moving){if(p>=0&&p<N&&qShown===p&&S.c[p]){$('#quiz').classList.remove('on');qShown=-1;showCard(p)}else if(p>=0&&p<N&&qShown===p&&S.a[p]!=null)revealQuiz(p);else if(p===-1)arrive();else if(!(p>=0&&p<N&&(qShown===p||$('#card').classList.contains('on'))))arrive()}return}
+  hideOverlays();$('#prev').innerHTML='';if(preDone||preOn){preOn=false;preDone=true;$('#ghost').setAttribute('opacity','.35');drawGhost(N)}
   const from=atI<0?-1:atI>=N?N-1:atI;
   if(p===NEXT){const isNewC=!(S._drawnC);atI=p;fly(N-1,N-1,false,()=>{S._drawnC=1;drawTrails(N-1);arrive()});const a=anim;a.china=true;a.A=ptOf(N-1);a.B=MAP.p.china;a.C=ctrlOf(a.A,a.B);a.TA=[trainAt.x,trainAt.y];a.TB=[a.B[0],a.B[1]-20];a.TC=ctrlOf(a.TA,a.TB);a.c1={x:2300,y:880,s:1000};a.peak=1300;a.dur=6200;a.drawLeg=isNewC;drawTrails(N-1);setBoard('Viajando al futuro…','Rumbo a 2027.');ui();return}
   if(p===OVER){atI=p;fly(from,N-1,false,null);anim.c1=overviewCam();anim.A=anim.B=ptOf(N-1);anim.C=anim.A;anim.TA=anim.TB=anim.TC=[trainAt.x,trainAt.y];anim.peak=anim.c1.s;anim.dur=2600;anim.done=arrive;setBoard('Todo el viaje','');ui();return}
@@ -557,12 +578,12 @@ function render(){
   if(v==='hunt')renderHunt();
   ui();
 }
-function label(){const p=S.p;if(pending(p))return null;if(p<0)return 'Empezar el viaje';if(p<N-2)return 'Siguiente parada';if(p===N-2)return 'Volver a casa';if(p===N-1)return 'Ver todo el viaje';if(p===OVER)return 'Próximo destino…';if(p===NEXT)return 'Abrir el último regalo';if(p===FIN)return '¿Hay más?';return null}
+function label(){const p=S.p;if(pending(p))return null;if(p>=0&&p<N&&M[p].quiz&&!S.c[p])return 'Continuar';if(p<0)return S.pv?(S.at==='pv'||isMando&&!peerOK||!isMando&&preDone?'Empezar el viaje':null):'Ver la ruta';if(p<N-2)return 'Siguiente parada';if(p===N-2)return 'Volver a casa';if(p===N-1)return 'Ver todo el viaje';if(p===OVER)return 'Próximo destino…';if(p===NEXT)return 'Abrir el último regalo';if(p===FIN)return '¿Hay más?';return null}
 function ui(){
   const l=label(),nb=$('#next');nb.textContent=l||'';nb.hidden=!l||moving||(peerOK&&!isMando)||(isMando&&!local);
-  const p=S.p;$('#hintT').textContent=moving?'Chu-chuuu…':pending(p)?'Responde el reto':p<0?(isMando?'Pulsa «Empezar el viaje»':peerOK?'Pulsa «Empezar el viaje» en tu móvil':'Escanea tu billete para empezar el viaje'):'¡Ya casi!';
-  $('#hint').style.display=((p<0&&!(p===-1&&!moving&&shown==='viaje'))||moving)?'':'none';
-  const io=p===-1&&!moving&&shown==='viaje';$('#intro').classList.toggle('on',io);$('#board').style.visibility=io?'hidden':'';
+  const p=S.p;$('#hintT').textContent=preOn?'Así será el viaje…':moving?'Chu-chuuu…':pending(p)?'Responde el reto':(p>=0&&p<N&&M[p].quiz&&!S.c[p])?(peerOK&&!isMando?'Pulsa «Continuar» en tu móvil':'Pulsa «Continuar»'):p<0&&S.pv&&!label()?'Preparando la ruta…':p<0&&!S.pv?(isMando?'Pulsa «Ver la ruta»':peerOK?'Pulsa «Ver la ruta» en tu móvil':'Escanea tu billete para empezar el viaje'):p<0?(isMando?'Pulsa «Empezar el viaje»':peerOK?'Pulsa «Empezar el viaje» en tu móvil':'Escanea tu billete para empezar el viaje'):'¡Ya casi!';
+  $('#hint').style.display=((p<0&&S.pv)||moving)?'':'none';
+  const io=p===-1&&!S.pv&&!moving&&shown==='viaje';$('#intro').classList.toggle('on',io);$('#board').style.visibility=io?'hidden':'';
   if(isMando)renderMando();
 }
 
@@ -585,7 +606,7 @@ let autoSnd=false;
 function act(a,i){
   if(!autoSnd&&(!isMando||local)){autoSnd=true;SND.start()}
   const ns={...S};
-  if(a==='next'){if(moving&&!isMando)return;if(ns.p>=HUNT||pending(ns.p))return;ns.p++}
+  if(a==='next'){if(moving&&!isMando)return;if(ns.p>=HUNT||pending(ns.p))return;if(ns.p>=0&&ns.p<N&&M[ns.p].quiz&&!S.c[ns.p])ns.c={...S.c,[ns.p]:1};else if(ns.p===-1&&!S.pv)ns.pv=1;else if(ns.p===-1&&!label())return;else ns.p++}
   else if(a==='pista'){if(ns.p!==HUNT||(S.r||[]).includes(i))return;ns.r=[...(S.r||[]),i]}
   else if(a==='guess'){const hs=huntState();if(ns.p!==HUNT||hs.win||(ns.g||[]).includes(i))return;ns.g=[...(S.g||[]),i]}
   else if(a==='go'){if(i>ns.m)return;ns.p=i}
@@ -610,13 +631,13 @@ const qReady={};let qT=0;
 function renderMando(){
   $('#mando').classList.toggle('on',!local);
   const l=label(),b=$('#mGo');b.textContent=l||(pending(S.p)?'Responde el reto':'Buen viaje, Paula');b.disabled=!l;
-  const arrived=local||!peerOK||S.p<0||S.p>=FIN||S.at===S.p;
+  const arrived=local||!peerOK||(S.p<0&&!S.pv)||(S.p<0&&S.at==='pv')||S.p>=FIN||S.at===S.p;
   if(!arrived){b.textContent='El tren está en camino…';b.disabled=true;$('#mQuiz').hidden=true;$('#mQuiz').innerHTML=''}
-  let q=arrived&&S.p>=0&&S.p<N&&M[S.p].quiz;
+  let q=arrived&&S.p>=0&&S.p<N&&!S.c[S.p]&&M[S.p].quiz;
   if(q&&!local&&S.a[S.p]==null){qReady[S.p]=qReady[S.p]||Date.now()+3000;const w=qReady[S.p]-Date.now();if(w>0){q=null;b.textContent='Mira la tele…';b.disabled=true;$('#mQuiz').hidden=true;$('#mQuiz').innerHTML='';clearTimeout(qT);qT=setTimeout(renderMando,w+50)}}
   const mq=$('#mQuiz');
   if(S.p===HUNT){const hs=huntState(),st=HS[hs.stage];mq.hidden=false;mq.innerHTML=hs.win?`<div class="l">Búsqueda del tesoro</div><p>¡Te quemas! Mira debajo del árbol.</p>`:`<div class="l">Pistas</div><div class="pis">${PISTAS.map((t,k)=>`<button type="button" class="pn${hs.r.includes(k)?' on':''}" data-r="${k}" ${hs.r.includes(k)?'disabled':''}>${k+1}</button>`).join('')}</div>${hs.r.length?`<ol class="pt">${hs.r.slice().sort().map(k=>`<li><b>${k+1}.</b> ${esc(PISTAS[k])}</li>`).join('')}</ol>`:''}<div class="l" style="margin-top:12px">Frío o caliente</div><p>${esc(st.q)}</p>${st.o.map(([id,l],k)=>`<button type="button" data-g="${id}" ${hs.g.includes(id)?'disabled class="ko"':''}><b>${k+1}</b>${esc(l)}</button>`).join('')}${hs.say?`<div class="r">${esc(hs.say)}</div>`:''}`;b.textContent=hs.win?'Feliz Navidad, Paula':'Busca el regalo';b.disabled=true;return}
-  if(q){const ch=S.a[S.p];mq.hidden=false;mq.innerHTML=`<div class="l">Reto de la parada</div><p>${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}" ${ch!=null?'disabled':''} class="${ch!=null&&j===q.a?'ok':ch===j?'ko':''}"><b>${'ABCD'[j]}</b>${esc(o)}</button>`).join('')}${ch!=null?`<div class="r">${ch===q.a?'¡Correcto! Mira la tele.':'¡Casi! Mira la tele.'}</div>`:''}`}else{mq.hidden=true;mq.innerHTML=''}
+  if(q){const ch=S.a[S.p];mq.hidden=false;mq.innerHTML=`<div class="l">Reto de la parada</div><p>${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}" ${ch!=null?'disabled':''} class="${ch!=null&&j===q.a?'ok':ch===j?'ko':''}"><b>${'ABCD'[j]}</b>${esc(o)}</button>`).join('')}${ch!=null?`<div class="r">${ch===q.a?'¡Correcto! Mira la tele y pulsa «Continuar».':'¡Casi! Mira la tele y pulsa «Continuar».'}</div>`:''}`}else{mq.hidden=true;mq.innerHTML=''}
   $('#tkD').textContent=S.m>=N-1?'Nuestra casa':'Sorpresa';
   $('#stops').innerHTML=M.map((m,i)=>{const v=i<=S.m,c=S.p===i;return `<li class="${v?'v':''}${c?' cur':''}"><button type="button" data-i="${i}" ${v?'':'disabled'}><span class="th" style="${v&&m.img.length?`background-image:url(img/${m.img[0]}.jpg);background-position:${(m.fx||.5)*100}% 50%`:''}">${v&&!m.img.length?'♥':v?'':(m.star?'★':i+1)}</span><span><b>${v?esc(m.place):(m.star?'Destino final':'Parada '+(i+1))}</b><small>${v?esc(m.star?'Navidad 2026':m.when):(i===S.m+1?'Próxima parada':'???')}</small></span></button></li>`}).join('');
 }
@@ -626,10 +647,10 @@ function goLocal(why){local=true;$('#mando').classList.remove('on');const n=docu
 /* ---------- sincronización tele ↔ móvil (PeerJS) ---------- */
 const TVID='expreso-navidad-paula-2026-k7q3';
 let peer=null,conns=[],stamp_=0,seen=0,peerOK=false;
-function publish(s){s=s||S;const o={role:isMando?'mando':'tv',s:{p:s.p,m:s.m,a:s.a,g:s.g,r:s.r,at:s.at},t:stamp_};conns.forEach(c=>{try{if(c.open)c.send(o)}catch(e){}})}
+function publish(s){s=s||S;const o={role:isMando?'mando':'tv',s:{p:s.p,m:s.m,a:s.a,g:s.g,r:s.r,at:s.at,c:s.c,pv:s.pv},t:stamp_};conns.forEach(c=>{try{if(c.open)c.send(o)}catch(e){}})}
 function onMsg(st){
   if(!st||st.role!==(isMando?'tv':'mando'))return;
-  if(st.t>seen&&st.s&&typeof st.s.p==='number'){seen=st.t;if(st.t>stamp_){stamp_=st.t;S={...S,p:st.s.p,m:st.s.m,a:{...(st.s.a||{})},g:[...(st.s.g||[])],r:[...(st.s.r||[])],at:st.s.at??-1};render()}}
+  if(st.t>seen&&st.s&&typeof st.s.p==='number'){seen=st.t;if(st.t>stamp_){stamp_=st.t;S={...S,p:st.s.p,m:st.s.m,a:{...(st.s.a||{})},g:[...(st.s.g||[])],r:[...(st.s.r||[])],at:st.s.at??-1,c:{...(st.s.c||{})},pv:st.s.pv||0};render()}}
 }
 function setOK(other){if(other===peerOK)return;peerOK=other;if(shown==='hunt')renderHunt();if(isMando){$('#st').classList.toggle('ok',other);$('#stT').textContent=other?'Conectado a la tele':'Buscando la tele…';if(other&&local){local=false}}ui()}
 function toast(t){const n=document.createElement('div');n.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;background:rgba(8,22,40,.92);color:#f6e7c4;border:1px solid #e8b84a;padding:.7em 1.2em;border-radius:14px;font-size:15px;max-width:92vw;text-align:center';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),7000)}
